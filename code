@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myntra clone</title>
+    <link rel="stylesheet" href="myntra.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=person" />
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        header{
+            display: flex;
+            height: 80px;
+            background-color: white;
+            justify-content: space-evenly;
+            align-items: center;
+            cursor:grab;
+            border-bottom: 1px solid #b6b1b1;
+        }
+        .myntra_home{
+            height:45px;
+            margin-left: 56px;
+            cursor: grab;
+        }
+        action_bar{
+            margin-right:4%;
+        }
+        .nav_bar{
+            display: flex;
+            min-width: 500px;
+            justify-content: space-evenly;
+        }
+        .nav_bar a{
+            font-size:14px;
+            letter-spacing: 0.3px;
+            color:#282c3f;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 28px 0;
+            border-bottom: 4px solid white;
+        }
+        sup{
+            color: rgb(234, 49, 49);
+            font-size: 10px;
+        }
+        .search_bar{
+            height:40px;
+            min-width: 31%;
+            display: flex;
+            align-items: center;
+        }
+        .nav_bar a:hover{
+            border-bottom: 4px solid #f54e77;
+        }
+        .search_icon{ 
+            align-items: center;
+            justify-content: center;
+            display: flex;
+            padding: 10px;
+            height: 20px;
+            background-color: #f5f5f6;
+            font-weight: 300;
+            border-radius: 4px 0 0 4px;
+        }
+        .search_input{
+            border: 0;
+            background-color: #f5f5f6;
+            border-radius: 4px 4px 4px 4px;
+            color:#696e79;
+            height: 40px;
+            flex-grow: 1;
+            align-items: center;
+        }
+        .action_bar{
+            display: flex;
+            min-width: 200px;
+            justify-content: space-evenly;
+        }
+        .action_container{
+            display: flex;
+            flex-direction: column;
+            margin: 5px;
+            align-items: center;
+        }
+        .banner_container{
+            margin: 40px 0;
+        }
+        .banner_image{
+            width: 100%;
+        }
+        .category_heading{
+            text-transform: uppercase;
+            color: #3e4152;
+            letter-spacing: 0.15em;
+            font-size: 1.8em;
+            margin: 50px 0 10px 30px;
+            max-height: 5em;
+            font-weight: 700;
+        }
+        .category_item, .items-container{
+            width: 100%;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+           margin: 30px;
+        }
+        .sale_item{
+            width: 250px;
+            height: 324px;
+            justify-content: space-evenly;
+        }
+        
+        .footer_container{
+            display: flex;
+            justify-content: space-evenly;
+            background-color: #bad2ea;
+            padding-top: 30px;
+            padding-bottom: 40px;
+            margin-top: 30px;
+        }
+        .footer_column{
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+        }
+        .footer_column a{
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            padding-bottom: 6px;
+            color: #950a2d;
+        }
+        .footer_column h3{
+            color: #272f56;
+            font-size: 14px;
+            margin-bottom: 25px;
+            font-weight:500
+        }
+        h4{
+            background-color: #a6c7e7;
+            text-align: end;
+            padding-right: 10px;
+        }
+        hr{
+            height: 2px;
+            background-color: #cf3a3a;
+        }
+        .nice{
+            display: flex;
+            justify-content: center;
+            background-color:#a6c7e7 ;
+        }
+      
+            .item-container{
+                width:300px;
+            }
+
+        
+        
+        .rating{
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .company-name{
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1;
+            color: #282c3f;
+            margin-bottom: 6px;
+            overflow: hidden;
+            margin-top: 15px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .item-name{
+            color:#535766;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1;
+            overflow: hidden;
+        }
+        .price{
+            font-size: 14px;
+            line-height: 15px;
+            color:#2823cf;
+            white-space: nowrap;
+            margin-top: 10px;
+        }
+        .original-price{
+            text-decoration: line-through;
+            color: #7e818c;
+            font-weight: 400;
+            margin-left: 5px;
+            font-size: 12px;
+        }
+        .discount{
+            color: #ff905a; 
+            font-weight: 400;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+        .btn-add-bag{
+            background-color: lightgreen;
+            border: none;
+            border-radius: 10px;
+            padding-left: 9px;
+            padding-right: 9px;
+            width: 100%;
+            margin-top: 10px;
+            font-size: 18px;
+            height: 38px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo_container">
+            <a href="#"><img src="myntralogo.png" alt="myntra" class="myntra_home"></image></a>
+        </div>
+        <div class="nav_bar">
+            <a href="#">MEN</a>
+            <a href="#">WOMEN</a>
+            <a href="#">KIDS</a>
+            <a href="#">HOME & LIVING</a>
+            <a href="#">BEAUTY </a>
+            <a href="#">STUDIO <SUP>New</SUP></a>
+        </div>
+        <div class="search_bar">
+            <span class="material-symbols-outlined search_icon">search</span>
+            <input  placeholder="search for product,branch and more" class="search_input">
+        </div>
+        <div class="action_bar">
+            <div class="action_container">
+                
+                <span class="action_name">Profile</span>
+            </div>
+            <div class="action_container">
+                
+                <span class="action_name">Wishlist</span>
+            </div>
+            <div class="action_container">
+             
+                <span class="action_name">Bag</span>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="items-container"></div>
+    </main>
+    <footer>
+        <div class="footer_container">
+            
+            <div class="footer_column">
+                <h3>ONLINE SHOPPING</h3>
+                <a href="#">Men</a>
+                <a href="#">Women</a>
+                <a href="#">Kids</a>
+                <a href="#">Home & Living</a>
+                <a href="#">Beauty </a>
+                <a href="#">Gift card</a>
+                <a href="#">Myntra Insider</a>
+            </div>
+            <div class="footer_column">
+                <h3>ONLINE SHOPPING</h3>
+                <a href="#">Men</a>
+                <a href="#">Women</a>
+                <a href="#">Kids</a>
+                <a href="#">Home & Living</a>
+                <a href="#">Beauty </a>
+                <a href="#">Gift card</a>
+                <a href="#">Myntra Insider</a>
+            </div>
+            <div class="footer_column">
+                <h3>CONTACT US BY</h3>
+                <a href="#">Men</a>
+                <a href="#">Women</a>
+                <a href="#">Kids</a>
+                <a href="#">Home & Living</a>
+                <a href="#">Beauty </a>
+                <a href="#">Gift card</a>
+                <a href="#">Myntra Insider</a>
+            </div>
+        </div>
+        <hr>
+        <div class="nice">
+                <h4>© [2025] Myntra. All rights reserved.❤️ </h4></div>
+    </footer>
+    <script src="learnigjs/practiceset/myntra clone//items.js"></script>
+    <script>
+        const items = [
+    {
+        id: '001',
+        image: '1.jpg',
+        company: 'Carlton London',
+        item_name: 'Rhodium-Plated CZ Floral Studs',
+        original_price: 1045,
+        current_price: 606,
+        discount_percentage: 42,
+        return_period: 14,
+        delivery_date: '10 Oct 2023',
+        rating: {
+            stars: 4.5,
+            count: 1400,
+        },
+    },
+    {
+        id: '002',
+        image: '2.jpg',
+        company: 'CUKOO',
+        item_name: 'Women Padded Halter Neck Swimming Dress',
+        original_price: 2599,
+        current_price: 1507,
+        discount_percentage: 42,
+        return_period: 14,
+        delivery_date: '10 Oct 2023',
+        rating: {
+            stars: 4.3,
+            count: 24,
+        },
+    },
+    {
+        id: '003',
+        image: '3.jpg',
+        company: 'NUEVOSDAMAS',
+        item_name: 'Women Red & White Printed A-Line Knee-Length Skirts',
+        original_price: 1599,
+        current_price: 495,
+        discount_percentage: 69,
+        return_period: 14,
+        delivery_date: '10 Oct 2023',
+        rating: {
+            stars: 4.1,
+            count: 249,
+        },
+    },
+    {
+        id: '004',
+        image: '4.jpg',
+        company: 'ADIDAS',
+        item_name: 'Indian Cricket ODI Jersey',
+        original_price: 999,
+        current_price: 999,
+        discount_percentage: 0,
+        return_period: 14,
+        delivery_date: '10 Oct 2023',
+        rating: {
+            stars: 5.0,
+            count: 10,
+        },
+    },
+    {
+        id: '005',
+        image: '5.jpg',
+        company: 'Roadster',
+        item_name: 'Pure Cotton T-shirt',
+        original_price: 1399,
+        current_price: 489,
+        discount_percentage: 65,
+        return_period: 14,
+        delivery_date: '10 Oct 2023',
+        rating: {
+            stars: 4.2,
+            count: 3500,
+        },
+    },
+    {
+        id: '006',
+        image: '6.jpg',
+        company: 'Nike',
+        item_name: 'Men ReactX Running Shoes',
+        original_price: 14995,
+        current_price: 14995,
+        discount_percentage: 0,
+        return_period: 14,
+        delivery_date: '10 Oct 2023',
+        rating: {
+            stars: 0.0,
+            count: 0,
+        },
+    },
+    {
+        id: '007',
+        image: '7.jpg',
+        company: 'The Indian Garage Co',
+        item_name: 'Men Slim Fit Regular Shorts',
+        original_price: 1599,
+        current_price: 639,
+        discount_percentage: 60,
+        rating: {
+            stars: 4.2,
+            count: 388,
+        },
+    },
+    {
+        id: '008',
+        image: '8.jpg',
+        company: 'Nivea',
+        item_name: 'Men Fresh Deodrant 150ml',
+        original_price: 285,
+        current_price: 142,
+        discount_percentage: 50,
+        return_period: 14,
+        delivery_date: '10 Oct 2023',
+        rating: {
+            stars: 4.2,
+            count: 5200,
+        },
+    }
+];
+        displayItemsOnHomePage();
+        let bagItems=[];
+        function addToBag(itemId){
+            bagItems.push(itemId)
+            }
+      function displayItemsOnHomePage(){
+        let itemsContainerElement = document.querySelector('.items-container');
+        let bagItems=[];
+        
+        let innerHtml='';
+        const items = [
+    {
+        id: '001',
+        image: 'hello.jpg',
+        company: 'Carlton London',
+        item_name: 'Rhodium-Plated CZ Floral Studs',
+        original_price: 1045,
+        current_price: 606,
+        discount_percentage: 42,
+        return_period: 14,
+        delivery_date: '10 Oct 2023',
+        rating: {
+            stars: 4.5,
+            count: 1400,
+        },
+    },
+    {
+        id: '002',
+        image: 'hello2.jpg',
+        company: 'CUKOO',
+        item_name: 'Women Padded Halter Neck Swimming Dress',
+        original_price: 2599,
+        current_price: 1507,
+        discount_percentage: 42,
+        return_period: 14,
+        delivery_date: '10 Oct 2023',
+        rating: {
+            stars: 4.3,
+            count: 24,
+        },
+    },
+    {
+        id: '003',
+        image: 'hello3.jpg',
+        company: 'NUEVOSDAMAS',
+        item_name: 'Women Red & White Printed A-Line Knee-Length Skirts',
+        original_price: 1599,
+        current_price: 495,
+        discount_percentage: 69,
+        return_period: 14,
+        delivery_date: '10 Oct 2023',
+        rating: {
+            stars: 4.1,
+            count: 249,
+        },
+    },
+    {
+        id: '004',
+        image: 'hellonew.jpg',
+        company: 'ADIDAS',
+        item_name: 'Indian Cricket ODI Jersey',
+        original_price: 999,
+        current_price: 999,
+        discount_percentage: 0,
+        return_period: 14,
+        delivery_date: '10 Oct 2023',
+        rating: {
+            stars: 5.0,
+            count: 10,
+        },
+    },
+    {
+        id: '005',
+        image: 'hello1.jpg',
+        company: 'Roadster',
+        item_name: 'Pure Cotton T-shirt',
+        original_price: 1399,
+        current_price: 489,
+        discount_percentage: 65,
+        return_period: 14,
+        delivery_date: '10 Oct 2023',
+        rating: {
+            stars: 4.2,
+            count: 3500,
+        },
+    },
+    {
+        id: '006',
+        image: 'hello6.jpg',
+        company: 'Nike',
+        item_name: 'Men ReactX Running Shoes',
+        original_price: 14995,
+        current_price: 14995,
+        discount_percentage: 0,
+        return_period: 14,
+        delivery_date: '10 Oct 2023',
+        rating: {
+            stars: 0.0,
+            count: 0,
+        },
+    },
+    {
+        id: '007',
+        image: 'hello7.jpg',
+        company: 'The Indian Garage Co',
+        item_name: 'Men Slim Fit Regular Shorts',
+        original_price: 1599,
+        current_price: 639,
+        discount_percentage: 60,
+        rating: {
+            stars: 4.2,
+            count: 388,
+        },
+    },
+    {
+        id: '008',
+        image: 'hello8.jpg',
+        company: 'Nivea',
+        item_name: 'Men Fresh Deodrant 150ml',
+        original_price: 285,
+        current_price: 142,
+        discount_percentage: 50,
+        return_period: 14,
+        delivery_date: '10 Oct 2023',
+        rating: {
+            stars: 4.2,
+            count: 5200,
+        },
+    }
+];
+        
+
+        items.forEach(item=>{
+            innerHtml+=`
+            <div class="item-container">
+                <image src="${item.image}" alt="new" class="allitems"></image>
+                <div class="rating">
+                    ${item.rating.stars} ⭐| ${item.rating.count}</div>
+                <div class="company-name">${item.company}</div>
+                <div class="item-name">${item.item_name}</div>
+                <div class="price">
+                    <span class="current-price">${item.current_price}</span>
+                    <span class="original-price">${item.original_price}</span>
+                    <span class="discount">${item.discount_percentage}%</span>
+                </div>
+                <button class="btn-add-bag" onclick="addToBag($'{item.id}')">Add To Cart</button>
+            </div>`;
+             });
+            
+        
+        itemsContainerElement.innerHTML=innerHtml;}
+        
+
+    </script>
+</body>
+</html>
